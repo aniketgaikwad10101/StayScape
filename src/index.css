@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #08111D;
+  --color-navy-900: #0B192C;
+  --color-navy-800: #11243D;
+  --color-navy-700: #1B3658;
+  --color-navy-600: #294A73;
+
+  --color-ivory-50: #FDFCFA;
+  --color-ivory-100: #F8F5F0;
+  --color-ivory-200: #EFE9DF;
+  --color-ivory-300: #E3DACB;
+  --color-ivory-400: #C8BBA6;
+
+  --color-gold-300: #DFC48C;
+  --color-gold-400: #C9A45C;
+  --color-gold-500: #B68D40;
+  --color-gold-600: #96712D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Smooth theme transition without breaking transforms */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(182, 141, 64, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(182, 141, 64, 0.5);
+}
+
+/* Page transition keyframe (compositor-only) */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: fadeSlideIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Print styles for invoices & payment receipts */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-invoice,
+  #printable-invoice * {
+    visibility: visible;
+  }
+  #printable-invoice {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 2rem;
+    background: white !important;
+    color: #0b192c !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

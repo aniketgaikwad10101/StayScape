@@ -1,0 +1,6 @@
+{
+  "name": "StayScape",
+  "description": "Luxury hotel management system with role-based dashboards, reservations, billing, Razorpay test checkout, guest CRM, and housekeeping operations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
