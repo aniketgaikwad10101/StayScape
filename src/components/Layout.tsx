@@ -5,6 +5,7 @@ import {
   Bell,
   CalendarCheck,
   CreditCard,
+  FileText,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -95,6 +96,12 @@ const NAV_ITEMS: NavItem[] = [
     icon: UserCircle,
     roles: Object.values(UserRole),
   },
+  {
+    to: '/docs',
+    label: 'Project PDF',
+    icon: FileText,
+    roles: Object.values(UserRole),
+  },
 ];
 
 const ROUTE_TITLES: Record<string, string> = {
@@ -106,6 +113,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/housekeeping': 'Housekeeping',
   '/team': 'Team & Access Control',
   '/profile': 'Profile & Security',
+  '/docs': 'Project Documentation',
 };
 
 export function Layout() {

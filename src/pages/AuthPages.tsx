@@ -83,9 +83,12 @@ function AuthShell({
           <div className="mt-7">{children}</div>
         </div>
 
-        <p className="text-xs text-[#7E8794] dark:text-[#6B7C93] text-center lg:text-left">
-          © {new Date().getFullYear()} StayScape Grand Hotel & Residences
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7E8794] dark:text-[#6B7C93]">
+          <span>© {new Date().getFullYear()} StayScape Grand Hotel & Residences</span>
+          <Link to="/documentation" className="text-[#96712D] dark:text-[#DFC48C] hover:underline">
+            Project Documentation (PDF)
+          </Link>
+        </div>
       </div>
     </div>
   );

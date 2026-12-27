@@ -18,6 +18,7 @@ import { BillingPage } from './pages/BillingPage';
 import { HousekeepingPage } from './pages/HousekeepingPage';
 import { TeamPage } from './pages/TeamPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { DocumentationPage } from './pages/DocumentationPage';
 import { UserRole } from './types';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -81,6 +82,7 @@ export default function App() {
               />
               <Route path="/forgot-password" element={<ForgotPasswordPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
+              <Route path="/documentation" element={<DocsRoute />} />
 
               <Route
                 path="/"
@@ -162,6 +164,7 @@ export default function App() {
                   }
                 />
                 <Route path="profile" element={<ProfilePage />} />
+                <Route path="docs" element={<DocumentationPage />} />
               </Route>
 
               <Route path="*" element={<Navigate to="/" replace />} />
@@ -171,4 +174,11 @@ export default function App() {
       </ToastProvider>
     </ThemeProvider>
   );
+}
+
+function DocsRoute() {
+  const { user, loading } = useAuth();
+  if (loading) return null;
+  if (!user) return <DocumentationPage />;
+  return <Navigate to="/docs" replace />;
 }
